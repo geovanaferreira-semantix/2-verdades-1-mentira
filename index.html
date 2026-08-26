@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        2 Verdades & 1 Mentira
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TELA INICIAL
+    ====================================================== -->
+
+    <section
+        id="telaInicial"
+        class="tela"
+    >
+
+        <div class="conteudo">
+
+            <div class="icone">
+                🎭
+            </div>
+
+            <p class="mini-titulo">
+                DESAFIO DO DP
+            </p>
+
+            <h1>
+                2 VERDADES
+                <br>
+                <span>
+                    & 1 MENTIRA
+                </span>
+            </h1>
+
+            <p class="subtitulo">
+                Você conhece mesmo seus colegas?
+            </p>
+
+
+            <div class="botoes-iniciais">
+
+                <button
+                    class="botao-principal"
+                    onclick="mostrarCriarSala()"
+                >
+                    🎮 CRIAR UMA SALA
+                </button>
+
+
+                <button
+                    class="botao-secundario"
+                    onclick="mostrarEntrarSala()"
+                >
+                    🚪 ENTRAR EM UMA SALA
+                </button>
+
+            </div>
+
+
+            <p class="rodape">
+                Prepare-se para descobrir alguns segredos... 👀
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CRIAR SALA
+    ====================================================== -->
+
+    <section
+        id="telaCriarSala"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                👑
+            </div>
+
+            <p class="mini-titulo">
+                CRIAR UMA SALA
+            </p>
+
+            <h2>
+                Você será o dono da sala
+            </h2>
+
+            <p class="texto">
+                Primeiro, coloque seu nome.
+            </p>
+
+
+            <input
+                type="text"
+                id="nomeDono"
+                placeholder="Seu nome..."
+                maxlength="25"
+            >
+
+
+            <button
+                class="botao-principal"
+                onclick="continuarCriacao()"
+            >
+                CONTINUAR →
+            </button>
+
+
+            <button
+                class="botao-voltar"
+                onclick="voltarInicio()"
+            >
+                ← Voltar
+            </button>
+
+
+            <p
+                id="erroCriarSala"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ENTRAR NA SALA
+    ====================================================== -->
+
+    <section
+        id="telaEntrarSala"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                🚪
+            </div>
+
+            <p class="mini-titulo">
+                ENTRAR NA SALA
+            </p>
+
+            <h2>
+                Vamos jogar!
+            </h2>
+
+            <p class="texto">
+                Digite o código recebido e seu nome.
+            </p>
+
+
+            <input
+                type="text"
+                id="codigoSala"
+                placeholder="Código da sala"
+                maxlength="6"
+            >
+
+
+            <input
+                type="text"
+                id="nomeParticipante"
+                placeholder="Seu nome..."
+                maxlength="25"
+            >
+
+
+            <button
+                class="botao-principal"
+                onclick="entrarSala()"
+            >
+                ENTRAR NA SALA →
+            </button>
+
+
+            <button
+                class="botao-voltar"
+                onclick="voltarInicio()"
+            >
+                ← Voltar
+            </button>
+
+
+            <p
+                id="erroEntrarSala"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CRIAR RODADA
+    ====================================================== -->
+
+    <section
+        id="telaCriarRodada"
+        class="tela escondida"
+    >
+
+        <div class="card card-rodada">
+
+            <div class="icone-card">
+                🎭
+            </div>
+
+            <p class="mini-titulo">
+                NOVA RODADA
+            </p>
+
+            <h2>
+                Crie 2 verdades e 1 mentira
+            </h2>
+
+            <p class="texto">
+                Escreva as três afirmações e escolha qual delas é a mentira.
+            </p>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    01
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao1"
+                    placeholder="Primeira afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    02
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao2"
+                    placeholder="Segunda afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    03
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao3"
+                    placeholder="Terceira afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <p class="instrucao">
+                Qual delas é a mentira?
+            </p>
+
+
+            <div class="escolha-mentira">
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(1)"
+                >
+                    01
+                </button>
+
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(2)"
+                >
+                    02
+                </button>
+
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(3)"
+                >
+                    03
+                </button>
+
+            </div>
+
+
+            <button
+                class="botao-principal"
+                id="botaoAcaoRodada"
+                onclick="criarSala()"
+            >
+                CRIAR SALA 🎮
+            </button>
+
+
+            <p
+                id="erroRodada"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SALA DE ESPERA
+    ====================================================== -->
+
+    <section
+        id="telaEspera"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                🎉
+            </div>
+
+            <p class="mini-titulo">
+                SALA CRIADA
+            </p>
+
+            <h2>
+                Compartilhe o código!
+            </h2>
+
+
+            <div class="codigo-sala">
+
+                <span id="codigoGerado">
+                    ABC123
+                </span>
+
+            </div>
+
+
+            <p class="texto">
+                Envie esse código para seus colegas entrarem na sala.
+            </p>
+
+
+            <div class="jogadores">
+
+                <h3>
+                    👥 Jogadores
+                </h3>
+
+
+                <div id="listaJogadores">
+
+                    <div class="jogador">
+
+                        👑
+
+                        <span id="nomeDonoSala">
+                            Você
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="botao-principal"
+                onclick="iniciarJogo()"
+            >
+                INICIAR JOGO 🚀
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         JOGO
+    ====================================================== -->
+
+    <section
+        id="telaJogo"
+        class="tela escondida"
+    >
+
+        <div class="jogo-container">
+
+
+            <div class="topo-jogo">
+
+                <div>
+
+                    <p class="mini-titulo">
+                        DESAFIO DO DP
+                    </p>
+
+                    <h2>
+
+                        RODADA
+
+                        <span id="numeroRodada">
+                            01
+                        </span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="cronometro">
+
+                    <span>
+                        ⏱️
+                    </span>
+
+                    <strong id="tempo">
+                        15
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="pergunta">
+
+                <div class="icone-pergunta">
+                    👀
+                </div>
+
+                <h3>
+                    Qual é a mentira?
+                </h3>
+
+                <p>
+
+                    Duas afirmações são verdadeiras.
+
+                    <br>
+
+                    <strong>
+                        Uma é mentira.
+                    </strong>
+
+                </p>
+
+            </div>
+
+
+
+            <div
+                id="statusRespostas"
+                class="status-respostas"
+            >
+                ⏳ Aguardando respostas...
+            </div>
+
+
+
+            <div class="opcoes">
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(1)"
+                >
+
+                    <span class="numero-opcao">
+                        01
+                    </span>
+
+                    <span
+                        id="textoOpcao1"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(2)"
+                >
+
+                    <span class="numero-opcao">
+                        02
+                    </span>
+
+                    <span
+                        id="textoOpcao2"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(3)"
+                >
+
+                    <span class="numero-opcao">
+                        03
+                    </span>
+
+                    <span
+                        id="textoOpcao3"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <div
+                id="confirmacao"
+                class="confirmacao escondida"
+            >
+
+                <p>
+
+                    Você escolheu a opção
+
+                    <strong
+                        id="respostaEscolhida"
+                    ></strong>
+
+                </p>
+
+
+                <button
+                    class="botao-principal"
+                    onclick="confirmarResposta()"
+                >
+                    CONFIRMAR RESPOSTA ✓
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTADO DA RODADA / RANKING
+    ====================================================== -->
+
+    <section
+        id="telaResultado"
+        class="tela escondida"
+    >
+
+        <div class="card card-resultado">
+
+            <div class="icone-card">
+                🏆
+            </div>
+
+
+            <p class="mini-titulo">
+                RESULTADO
+            </p>
+
+
+            <h2 id="tituloResultado">
+                Resultado da rodada
+            </h2>
+
+
+            <!-- RESULTADO DA RODADA -->
+
+            <div
+                id="resultadoRodada"
+                class="resultado-rodada"
+            >
+
+                <p>
+                    A mentira era:
+                </p>
+
+
+                <div
+                    id="mentiraResultado"
+                    class="mentira-resultado"
+                >
+                </div>
+
+
+                <div
+                    id="resultadoTexto"
+                    class="resultado-texto"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- RANKING FINAL -->
+
+            <div
+                id="rankingFinal"
+                class="ranking-final escondida"
+            >
+            </div>
+
+
+            <button
+                id="botaoResultado"
+                class="botao-principal"
+                onclick="proximaRodada()"
+            >
+                PRÓXIMA RODADA →
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FIREBASE
+    ====================================================== -->
+
+    <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-database-compat.js"></script>
+
+
+    <script>
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyC6XYW6l0BSiJTSrYjxfjN9b7ivdTrEkpM",
+
+            authDomain:
+                "desafio-2-verdades.firebaseapp.com",
+
+            databaseURL:
+                "https://desafio-2-verdades-default-rtdb.firebaseio.com",
+
+            projectId:
+                "desafio-2-verdades",
+
+            storageBucket:
+                "desafio-2-verdades.firebasestorage.app",
+
+            messagingSenderId:
+                "991201823044",
+
+            appId:
+                "1:991201823044:web:887e924ca4de4c7fe62f11"
+
+        };
+
+
+        firebase.initializeApp(
+            firebaseConfig
+        );
+
+
+        const database =
+            firebase.database();
+
+
+        console.log(
+            "Firebase conectado!"
+        );
+
+    </script>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
