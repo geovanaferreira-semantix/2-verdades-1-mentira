@@ -48,7 +48,11 @@ const AVATARES = [
     "card5",
     "card6",
     "card7",
-    "card8"
+    "card8",
+    "card9",
+    "card10",
+    "card11",
+    "card12"
 
 ];
 
@@ -63,16 +67,26 @@ let avatarEscolhidoParticipante =
 
 function avatarUrl(seed) {
 
-    const valor =
-        encodeURIComponent(
-            seed || "Jogador"
+    if (
+        AVATARES.includes(seed)
+    ) {
+
+        return (
+            "avatares/" +
+            seed +
+            ".png"
         );
 
+    }
+
+
+    /* compatibilidade com jogadores antigos
+       que ainda não tinham um card escolhido */
 
     return (
-        "https://api.dicebear.com/7.x/adventurer/svg?seed=" +
-        valor +
-        "&backgroundType=gradientLinear"
+        "avatares/" +
+        AVATARES[0] +
+        ".png"
     );
 
 }
