@@ -1,34 +1,37 @@
-
 /* =========================================================
    2 VERDADES & 1 MENTIRA
-   VISUAL — TRIVIA MANIA / MOBILE QUIZ
+   VISUAL — ESTILO "TRIVIA MANIA"
    APENAS VISUAL — NÃO ALTERA A LÓGICA DO JOGO
+   (mesmos IDs/classes do HTML e do script.js originais)
    ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --roxo-1: #4a2e8c;
-    --roxo-2: #622ec0;
-    --roxo-3: #7b35d4;
-    --roxo-4: #a855c9;
+    /* fundo — azul/roxo vibrante, mais "app de trivia" */
+    --roxo-1: #3a1f8f;
+    --roxo-2: #5a27c9;
+    --roxo-3: #7a2ff0;
+    --roxo-4: #9b3ce0;
 
     --branco: #ffffff;
     --branco-90: rgba(255,255,255,.90);
     --branco-70: rgba(255,255,255,.70);
     --branco-45: rgba(255,255,255,.45);
     --vidro: rgba(255,255,255,.14);
-    --vidro-forte: rgba(255,255,255,.20);
-    --borda: rgba(255,255,255,.25);
+    --vidro-forte: rgba(255,255,255,.22);
+    --borda: rgba(255,255,255,.26);
 
     --dourado: #ffc94a;
     --dourado-2: #ffdc70;
+    --prata: #cfd8e8;
+    --bronze: #e2a26b;
 
     --azul: #4fc3f7;
     --azul-2: #81ddff;
 
     --rosa: #ef69d8;
-    --sombra: rgba(35,8,78,.32);
+    --sombra: rgba(20,4,55,.35);
 
     --radius: 24px;
     --pill: 999px;
@@ -55,13 +58,13 @@ body {
     color: var(--branco);
 
     background:
-        radial-gradient(circle at 18% 8%, rgba(255,255,255,.14), transparent 23%),
-        radial-gradient(circle at 90% 25%, rgba(255,87,224,.20), transparent 28%),
-        radial-gradient(circle at 15% 92%, rgba(119,78,255,.22), transparent 30%),
-        linear-gradient(135deg,
+        radial-gradient(circle at 15% 0%, rgba(255,255,255,.16), transparent 26%),
+        radial-gradient(circle at 100% 15%, rgba(129,221,255,.20), transparent 30%),
+        radial-gradient(circle at 10% 100%, rgba(239,105,216,.20), transparent 32%),
+        linear-gradient(160deg,
             var(--roxo-1) 0%,
-            var(--roxo-2) 35%,
-            var(--roxo-3) 68%,
+            var(--roxo-2) 40%,
+            var(--roxo-3) 72%,
             var(--roxo-4) 100%
         );
 
@@ -69,7 +72,6 @@ body {
     overflow-x: hidden;
 }
 
-/* brilhos decorativos */
 body::before,
 body::after {
     content: "";
@@ -80,19 +82,19 @@ body::after {
 }
 
 body::before {
-    width: 420px;
-    height: 420px;
-    top: -210px;
-    right: -150px;
-    background: radial-gradient(circle, rgba(255,255,255,.16), transparent 68%);
+    width: 440px;
+    height: 440px;
+    top: -220px;
+    right: -160px;
+    background: radial-gradient(circle, rgba(129,221,255,.18), transparent 68%);
 }
 
 body::after {
-    width: 360px;
-    height: 360px;
-    bottom: -190px;
-    left: -150px;
-    background: radial-gradient(circle, rgba(255,255,255,.11), transparent 68%);
+    width: 380px;
+    height: 380px;
+    bottom: -200px;
+    left: -160px;
+    background: radial-gradient(circle, rgba(255,255,255,.10), transparent 68%);
 }
 
 /* =========================================================
@@ -120,18 +122,12 @@ body::after {
 }
 
 @keyframes entrar {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================================
-   TELA INICIAL — MAIS PARECIDA COM HOME DE APP
+   TELA INICIAL — ESTILO "NEW GAME" DO TRIVIA MANIA
    ========================================================= */
 
 .conteudo {
@@ -139,32 +135,34 @@ body::after {
     text-align: center;
 }
 
+/* botão redondo grande e chamativo, como o play central do app */
 .icone {
-    width: 78px;
-    height: 78px;
-    margin: 0 auto 17px;
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 22px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     border-radius: 50%;
-    background: rgba(255,255,255,.13);
-    border: 1px solid rgba(255,255,255,.30);
-    backdrop-filter: blur(14px);
 
-    font-size: 36px;
+    background: radial-gradient(circle at 35% 30%, var(--dourado-2), var(--dourado) 60%, #ff9f4a 100%);
+    border: 5px solid rgba(255,255,255,.55);
+
+    font-size: 44px;
 
     box-shadow:
-        0 10px 30px rgba(24,5,58,.20),
-        inset 0 1px 0 rgba(255,255,255,.25);
+        0 0 0 8px rgba(255,255,255,.08),
+        0 16px 34px rgba(20,4,55,.45),
+        inset 0 2px 6px rgba(255,255,255,.55);
 
     animation: flutuar 3s ease-in-out infinite;
 }
 
 @keyframes flutuar {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.03); }
 }
 
 .mini-titulo {
@@ -176,7 +174,6 @@ body::after {
     margin-bottom: 9px;
 }
 
-/* Logo / título estilo game */
 #telaInicial h1 {
     margin-bottom: 18px;
 
@@ -191,9 +188,9 @@ body::after {
     -webkit-text-stroke: 2px rgba(255,255,255,.95);
 
     text-shadow:
-        0 4px 0 var(--rosa),
-        0 7px 0 rgba(95,32,135,.65),
-        0 13px 22px rgba(32,5,69,.35);
+        0 4px 0 var(--azul),
+        0 7px 0 rgba(48,60,150,.55),
+        0 15px 26px rgba(15,4,45,.45);
 }
 
 #telaInicial h1 span {
@@ -201,7 +198,7 @@ body::after {
     text-shadow:
         0 4px 0 var(--rosa),
         0 7px 0 rgba(95,32,135,.65),
-        0 13px 22px rgba(32,5,69,.35);
+        0 15px 26px rgba(15,4,45,.45);
 }
 
 .subtitulo {
@@ -226,18 +223,17 @@ button {
     font-family: inherit;
 }
 
-/* botão branco principal, como CTA de game */
 .botao-principal {
     position: relative;
     width: 100%;
-    min-height: 55px;
+    min-height: 58px;
     padding: 14px 24px;
 
     border: none;
     border-radius: var(--pill);
 
-    background: linear-gradient(180deg, #fff 0%, #f2e9ff 100%);
-    color: #5a2a9c;
+    background: linear-gradient(180deg, var(--dourado-2) 0%, var(--dourado) 100%);
+    color: #4a1c85;
 
     font-size: 14px;
     font-weight: 900;
@@ -246,8 +242,8 @@ button {
     cursor: pointer;
 
     box-shadow:
-        0 5px 0 rgba(66,24,117,.38),
-        0 14px 28px rgba(29,5,64,.22);
+        0 5px 0 rgba(180,120,0,.35),
+        0 16px 30px rgba(15,4,45,.35);
 
     transition: .18s ease;
 }
@@ -255,16 +251,15 @@ button {
 .botao-principal:hover {
     transform: translateY(-3px);
     box-shadow:
-        0 8px 0 rgba(66,24,117,.32),
-        0 19px 34px rgba(29,5,64,.28);
+        0 8px 0 rgba(180,120,0,.30),
+        0 20px 36px rgba(15,4,45,.40);
 }
 
 .botao-principal:active {
     transform: translateY(3px);
-    box-shadow: 0 2px 0 rgba(66,24,117,.35);
+    box-shadow: 0 2px 0 rgba(180,120,0,.35);
 }
 
-/* botão transparente */
 .botao-secundario {
     width: 100%;
     min-height: 55px;
@@ -298,7 +293,7 @@ button {
 }
 
 /* =========================================================
-   CARDS — VIDRO DO APP
+   CARDS — VIDRO
    ========================================================= */
 
 .card {
@@ -307,14 +302,14 @@ button {
     padding: 30px;
 
     background: rgba(255,255,255,.14);
-    border: 1px solid rgba(255,255,255,.27);
+    border: 1px solid var(--borda);
     border-radius: 27px;
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
     box-shadow:
-        0 25px 65px rgba(28,5,62,.25),
+        0 25px 65px var(--sombra),
         inset 0 1px 0 rgba(255,255,255,.18);
 
     text-align: center;
@@ -334,14 +329,8 @@ button {
 }
 
 @keyframes cardEntrando {
-    from {
-        opacity: 0;
-        transform: translateY(15px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(15px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .icone-card {
@@ -361,7 +350,7 @@ button {
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.20),
-        0 10px 24px rgba(30,5,65,.16);
+        0 10px 24px rgba(15,4,45,.25);
 }
 
 .card .mini-titulo {
@@ -378,8 +367,7 @@ button {
     letter-spacing: -.8px;
     margin-bottom: 12px;
 
-    text-shadow:
-        0 3px 0 rgba(177,80,205,.60);
+    text-shadow: 0 3px 0 rgba(90,60,190,.60);
 }
 
 .texto {
@@ -397,8 +385,9 @@ input {
     width: 100%;
     height: 54px;
     padding: 0 19px;
+    margin-bottom: 12px;
 
-    border: 1px solid rgba(255,255,255,.27);
+    border: 1px solid var(--borda);
     border-radius: var(--pill);
 
     outline: none;
@@ -421,7 +410,7 @@ input::placeholder {
 input:focus {
     border-color: var(--azul);
     background: rgba(255,255,255,.17);
-    box-shadow: 0 0 0 4px rgba(79,195,247,.12);
+    box-shadow: 0 0 0 4px rgba(79,195,247,.15);
 }
 
 /* =========================================================
@@ -487,6 +476,7 @@ input:focus {
 
 .campo-afirmacao input {
     flex: 1;
+    margin-bottom: 0;
 }
 
 .instrucao {
@@ -496,7 +486,6 @@ input:focus {
     font-weight: 800;
 }
 
-/* escolhas em pill */
 .escolha-mentira {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -530,12 +519,12 @@ input:focus {
     background: linear-gradient(135deg, var(--dourado), var(--dourado-2));
     color: #5a2a9c;
     border-color: var(--dourado);
-    box-shadow: 0 7px 20px rgba(255,201,74,.25);
+    box-shadow: 0 7px 20px rgba(255,201,74,.30);
     transform: translateY(-2px);
 }
 
 /* =========================================================
-   SALA CRIADA
+   SALA CRIADA (com "lista de jogadores" no estilo do leaderboard)
    ========================================================= */
 
 #telaEspera .card {
@@ -557,7 +546,7 @@ input:focus {
     backdrop-filter: blur(12px);
 
     box-shadow:
-        0 12px 28px rgba(28,5,62,.18),
+        0 12px 28px rgba(15,4,45,.25),
         inset 0 1px 0 rgba(255,255,255,.20);
 }
 
@@ -569,7 +558,7 @@ input:focus {
     font-weight: 900;
     letter-spacing: 7px;
 
-    text-shadow: 0 3px 12px rgba(255,201,74,.25);
+    text-shadow: 0 3px 12px rgba(255,201,74,.30);
 }
 
 .jogadores {
@@ -595,42 +584,41 @@ input:focus {
     gap: 7px;
 }
 
+/* linha de jogador como "row" de leaderboard */
 .jogador {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 
-    min-height: 45px;
-    padding: 9px 12px;
+    min-height: 48px;
+    padding: 9px 14px;
 
     background: rgba(255,255,255,.11);
     border: 1px solid rgba(255,255,255,.15);
-    border-radius: 16px;
+    border-radius: var(--pill);
 
     color: #fff;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
 
     animation: jogadorEntrando .3s ease;
 }
 
+.jogador span {
+    flex: 1;
+}
+
 @keyframes jogadorEntrando {
-    from {
-        opacity: 0;
-        transform: translateX(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 /* =========================================================
-   JOGO
+   JOGO — CABEÇALHO ESTILO "Question 1/3   0:50"
    ========================================================= */
 
 .jogo-container {
-    width: min(780px, 100%);
+    width: min(560px, 100%);
     padding: 4px;
 }
 
@@ -639,7 +627,7 @@ input:focus {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    margin-bottom: 22px;
+    margin-bottom: 8px;
 }
 
 .topo-jogo .mini-titulo {
@@ -649,44 +637,51 @@ input:focus {
 .topo-jogo h2 {
     color: #fff;
     font-family: "Baloo 2", "Fredoka", "Poppins", sans-serif;
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 900;
     letter-spacing: -.5px;
 }
 
-/* timer */
+/* timer como pílula, não mais círculo — lembra "0:50" do topo do app */
 .cronometro {
-    position: relative;
-
-    width: 70px;
-    height: 70px;
-    flex-shrink: 0;
-
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 6px;
 
-    border-radius: 50%;
+    padding: 8px 16px;
+    border-radius: var(--pill);
 
-    background: rgba(255,255,255,.10);
-    border: 3px solid var(--azul);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.28);
 
     color: #fff;
     backdrop-filter: blur(10px);
 
-    box-shadow:
-        0 0 0 5px rgba(79,195,247,.08),
-        0 10px 25px rgba(25,5,55,.20);
+    box-shadow: 0 10px 22px rgba(15,4,45,.25);
 }
 
 .cronometro span {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .cronometro strong {
-    font-size: 21px;
+    font-size: 16px;
     line-height: 1;
+    color: var(--dourado);
+}
+
+/* barra de progresso decorativa, tipo a linha azul do topo do app */
+.jogo-container::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 5px;
+    margin-bottom: 22px;
+    border-radius: var(--pill);
+    background: rgba(255,255,255,.14);
+    background-image: linear-gradient(90deg, var(--azul), var(--azul-2));
+    background-repeat: no-repeat;
+    background-size: 60% 100%;
 }
 
 /* =========================================================
@@ -718,12 +713,12 @@ input:focus {
 .pergunta h3 {
     color: #fff;
     font-family: "Baloo 2", "Fredoka", "Poppins", sans-serif;
-    font-size: clamp(28px, 6vw, 40px);
-    line-height: .95;
+    font-size: clamp(24px, 5.5vw, 32px);
+    line-height: 1.05;
     font-weight: 900;
-    letter-spacing: -.8px;
+    letter-spacing: -.6px;
 
-    text-shadow: 0 3px 0 rgba(178,78,207,.58);
+    text-shadow: 0 3px 0 rgba(90,60,190,.55);
 }
 
 .pergunta p {
@@ -751,12 +746,12 @@ input:focus {
 }
 
 /* =========================================================
-   OPÇÕES — ESTILO QUIZ MOBILE
+   OPÇÕES — PÍLULAS EMPILHADAS (estilo "Jupiter / Mars / Saturn / Earth")
    ========================================================= */
 
 .opcoes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 12px;
     margin-top: 18px;
 }
@@ -764,17 +759,15 @@ input:focus {
 .opcao {
     position: relative;
 
-    min-height: 155px;
-    padding: 18px;
+    min-height: 58px;
+    padding: 14px 20px;
 
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 13px;
+    align-items: center;
+    gap: 14px;
 
-    border: 1px solid rgba(255,255,255,.23);
-    border-radius: 23px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: var(--pill);
 
     background: rgba(255,255,255,.13);
     backdrop-filter: blur(12px);
@@ -784,37 +777,39 @@ input:focus {
     text-align: left;
 
     box-shadow:
-        0 12px 28px rgba(25,6,55,.14),
+        0 10px 22px rgba(15,4,45,.18),
         inset 0 1px 0 rgba(255,255,255,.12);
 
     transition: .2s ease;
 }
 
 .opcao:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     background: rgba(255,255,255,.19);
     border-color: rgba(255,255,255,.42);
 }
 
 .opcao.selecionada {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 
     background:
-        linear-gradient(135deg,
-            rgba(79,195,247,.27),
-            rgba(255,255,255,.17)
+        linear-gradient(90deg,
+            rgba(79,195,247,.30),
+            rgba(255,255,255,.16)
         );
 
     border: 2px solid var(--azul);
 
     box-shadow:
-        0 0 0 4px rgba(79,195,247,.09),
-        0 16px 32px rgba(25,6,55,.20);
+        0 0 0 4px rgba(79,195,247,.10),
+        0 14px 28px rgba(15,4,45,.22);
 }
 
 .numero-opcao {
-    width: 42px;
-    height: 42px;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
 
     display: flex;
     align-items: center;
@@ -826,7 +821,7 @@ input:focus {
     border: 1px solid rgba(255,255,255,.24);
 
     color: #fff;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 900;
 
     transition: .2s ease;
@@ -836,13 +831,13 @@ input:focus {
 .opcao.selecionada .numero-opcao {
     background: var(--azul);
     border-color: var(--azul);
-    color: #43227c;
+    color: #14183a;
 }
 
 .texto-opcao {
     color: #fff;
     font-size: 14px;
-    line-height: 1.42;
+    line-height: 1.4;
     font-weight: 700;
 }
 
@@ -895,7 +890,7 @@ input:focus {
     line-height: 1.5;
     font-weight: 800;
 
-    box-shadow: 0 10px 25px rgba(35,6,65,.12);
+    box-shadow: 0 10px 25px rgba(15,4,45,.18);
 }
 
 #resultadoTexto {
@@ -906,32 +901,32 @@ input:focus {
 }
 
 /* =========================================================
-   RANKING
+   RANKING FINAL — PÓDIO 3D (estilo "Leader Board")
+   Os itens 1º/2º/3º "sobem" para virar o pódio automaticamente
+   pela ordem em que o script.js já insere no #rankingFinal.
    ========================================================= */
 
-.ranking {
+.ranking-final {
     margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
 }
 
-.ranking h2 {
-    color: #fff;
-    font-family: "Baloo 2", "Fredoka", "Poppins", sans-serif;
-    font-size: 27px;
-    font-weight: 900;
-    margin-bottom: 16px;
-}
-
-/* linhas geradas pelo JS */
+/* linha padrão (usada pelas posições 4+) */
 .linha-ranking {
+    order: 4;
+    width: 100%;
+
     display: flex;
     align-items: center;
     gap: 12px;
 
     min-height: 53px;
-    margin-bottom: 8px;
-    padding: 9px 13px;
+    padding: 9px 14px;
 
-    border-radius: 17px;
+    border-radius: var(--pill);
     background: rgba(255,255,255,.11);
     border: 1px solid rgba(255,255,255,.16);
 
@@ -939,16 +934,17 @@ input:focus {
 }
 
 .posicao-ranking {
-    width: 34px;
+    width: 30px;
     text-align: center;
     color: var(--dourado);
     font-weight: 900;
+    font-size: 13px;
 }
 
 .nome-ranking {
     flex: 1;
     text-align: left;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
 }
 
@@ -956,12 +952,97 @@ input:focus {
     color: var(--dourado);
     font-size: 13px;
     font-weight: 900;
+    text-align: right;
 }
 
 .pontos-ranking span {
+    display: block;
     color: rgba(255,255,255,.52);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 600;
+}
+
+/* pódio: 1º, 2º e 3º lugar viram "blocos" lado a lado */
+.linha-ranking:nth-child(-n+3) {
+    width: calc(33.33% - 6px);
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+
+    padding: 16px 10px 14px;
+    border-radius: 20px 20px 12px 12px;
+
+    text-align: center;
+
+    box-shadow:
+        0 14px 28px rgba(15,4,45,.28),
+        inset 0 1px 0 rgba(255,255,255,.20);
+}
+
+.linha-ranking:nth-child(-n+3) .posicao-ranking,
+.linha-ranking:nth-child(-n+3) .nome-ranking,
+.linha-ranking:nth-child(-n+3) .pontos-ranking {
+    width: 100%;
+    text-align: center;
+}
+
+.linha-ranking:nth-child(-n+3) .posicao-ranking {
+    order: 1;
+    font-size: 26px;
+}
+
+.linha-ranking:nth-child(-n+3) .nome-ranking {
+    order: 2;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.linha-ranking:nth-child(-n+3) .pontos-ranking {
+    order: 3;
+}
+
+.linha-ranking:nth-child(-n+3) .pontos-ranking span {
+    display: inline;
+}
+
+/* 1º lugar — mais alto, ao centro, dourado */
+.linha-ranking:nth-child(1) {
+    order: 2;
+    height: 172px;
+    background: linear-gradient(180deg, rgba(255,201,74,.30), rgba(255,255,255,.10));
+    border: 1px solid rgba(255,201,74,.45);
+}
+
+.linha-ranking:nth-child(1) .posicao-ranking {
+    color: var(--dourado);
+}
+
+/* 2º lugar — à esquerda, prata */
+.linha-ranking:nth-child(2) {
+    order: 1;
+    height: 140px;
+    align-self: flex-end;
+    background: linear-gradient(180deg, rgba(207,216,232,.26), rgba(255,255,255,.09));
+    border: 1px solid rgba(207,216,232,.40);
+}
+
+.linha-ranking:nth-child(2) .posicao-ranking {
+    color: var(--prata);
+}
+
+/* 3º lugar — à direita, bronze */
+.linha-ranking:nth-child(3) {
+    order: 3;
+    height: 118px;
+    align-self: flex-end;
+    background: linear-gradient(180deg, rgba(226,162,107,.26), rgba(255,255,255,.09));
+    border: 1px solid rgba(226,162,107,.40);
+}
+
+.linha-ranking:nth-child(3) .posicao-ranking {
+    color: var(--bronze);
 }
 
 /* =========================================================
@@ -997,21 +1078,6 @@ input:focus-visible {
 
 @media (max-width: 760px) {
 
-    .opcoes {
-        grid-template-columns: 1fr;
-    }
-
-    .opcao {
-        min-height: 92px;
-        flex-direction: row;
-        align-items: center;
-        padding: 14px 16px;
-    }
-
-    .texto-opcao {
-        font-size: 13px;
-    }
-
     .card {
         padding: 27px 21px;
     }
@@ -1042,9 +1108,9 @@ input:focus-visible {
     }
 
     .icone {
-        width: 70px;
-        height: 70px;
-        font-size: 32px;
+        width: 92px;
+        height: 92px;
+        font-size: 38px;
     }
 
     .card {
@@ -1076,29 +1142,28 @@ input:focus-visible {
     }
 
     .topo-jogo h2 {
-        font-size: 21px;
-    }
-
-    .cronometro {
-        width: 62px;
-        height: 62px;
-    }
-
-    .cronometro strong {
         font-size: 19px;
     }
 
     .pergunta h3 {
-        font-size: 29px;
+        font-size: 24px;
     }
 
     .opcao {
-        min-height: 92px;
-        border-radius: 19px;
+        min-height: 54px;
+        padding: 12px 16px;
     }
 
     .numero-opcao {
-        width: 38px;
-        height: 38px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .linha-ranking:nth-child(1) { height: 150px; }
+    .linha-ranking:nth-child(2) { height: 122px; }
+    .linha-ranking:nth-child(3) { height: 104px; }
+
+    .linha-ranking:nth-child(-n+3) .posicao-ranking {
+        font-size: 21px;
     }
 }

@@ -35,6 +35,27 @@ let ouvindoSala = false;
 
 
 /* =========================================================
+   AVATAR (só visual — gera uma imagem a partir do nome)
+========================================================= */
+
+function avatarUrl(nome) {
+
+    const seed =
+        encodeURIComponent(
+            nome || "Jogador"
+        );
+
+
+    return (
+        "https://api.dicebear.com/7.x/adventurer/svg?seed=" +
+        seed +
+        "&backgroundType=gradientLinear"
+    );
+
+}
+
+
+/* =========================================================
    TROCAR DE TELA
 ========================================================= */
 
@@ -806,14 +827,19 @@ function atualizarListaJogadores() {
                 "jogador";
 
 
-            const icone =
+            const coroa =
                 jogador.dono
-                    ? "👑"
-                    : "👤";
+                    ? '<span class="coroa-badge">👑</span>'
+                    : "";
 
 
-            div.innerHTML =
-                `${icone} <span>${escapeHtml(jogador.nome)}</span>`;
+            div.innerHTML = `
+                <div class="avatar-wrap">
+                    <img class="avatar" src="${avatarUrl(jogador.nome)}" alt="">
+                    ${coroa}
+                </div>
+                <span>${escapeHtml(jogador.nome)}</span>
+            `;
 
 
             lista.appendChild(
@@ -2144,11 +2170,15 @@ function mostrarResultadoFinal(
 
                 const textoPontos =
                     pontos === 1
-                        ? "ponto"
-                        : "pontos";
+                        ? "moeda"
+                        : "moedas";
 
 
                 linha.innerHTML = `
+
+                    <div class="avatar-wrap avatar-wrap-ranking">
+                        <img class="avatar" src="${avatarUrl(jogador.nome)}" alt="">
+                    </div>
 
                     <div class="posicao-ranking">
                         ${medalha}
@@ -2159,7 +2189,7 @@ function mostrarResultadoFinal(
                     </div>
 
                     <div class="pontos-ranking">
-                        ${pontos}
+                        🪙 ${pontos}
                         <span>
                             ${textoPontos}
                         </span>
