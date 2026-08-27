@@ -606,6 +606,83 @@ input:focus {
 
 .jogador span {
     flex: 1;
+    text-align: left;
+}
+
+/* =========================================================
+   AVATAR (imagem do card escolhido pelo jogador)
+   ========================================================= */
+
+.avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    background: rgba(255,255,255,.18);
+    border: 2px solid rgba(255,255,255,.35);
+
+    box-shadow: 0 4px 10px rgba(15,4,45,.25);
+}
+
+.coroa-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: 14px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
+}
+
+/* =========================================================
+   SELETOR DE CARD (escolha de avatar antes de entrar)
+   ========================================================= */
+
+.avatar-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    margin: 14px 0 21px;
+}
+
+.avatar-opcao {
+    padding: 6px;
+
+    border: 2px solid rgba(255,255,255,.20);
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.08);
+
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.avatar-opcao img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    display: block;
+}
+
+.avatar-opcao:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.38);
+}
+
+.avatar-opcao.selecionado {
+    border-color: var(--azul);
+    background: rgba(79,195,247,.18);
+    box-shadow:
+        0 0 0 3px rgba(79,195,247,.18),
+        0 10px 20px rgba(15,4,45,.20);
+    transform: translateY(-3px);
 }
 
 @keyframes jogadorEntrando {
@@ -979,6 +1056,7 @@ input:focus {
         inset 0 1px 0 rgba(255,255,255,.20);
 }
 
+.linha-ranking:nth-child(-n+3) .avatar-wrap,
 .linha-ranking:nth-child(-n+3) .posicao-ranking,
 .linha-ranking:nth-child(-n+3) .nome-ranking,
 .linha-ranking:nth-child(-n+3) .pontos-ranking {
@@ -986,9 +1064,25 @@ input:focus {
     text-align: center;
 }
 
+.linha-ranking:nth-child(-n+3) .avatar-wrap {
+    order: 0;
+    justify-content: center;
+}
+
+.linha-ranking:nth-child(-n+3) .avatar {
+    width: 48px;
+    height: 48px;
+}
+
+.linha-ranking:nth-child(1) .avatar {
+    width: 58px;
+    height: 58px;
+    border-color: var(--dourado);
+}
+
 .linha-ranking:nth-child(-n+3) .posicao-ranking {
     order: 1;
-    font-size: 26px;
+    font-size: 22px;
 }
 
 .linha-ranking:nth-child(-n+3) .nome-ranking {
