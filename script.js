@@ -35,24 +35,197 @@ let ouvindoSala = false;
 
 
 /* =========================================================
-   AVATAR (só visual — gera uma imagem a partir do nome)
+   AVATARES / CARDS
+   (cada jogador escolhe um destes antes de entrar)
 ========================================================= */
 
-function avatarUrl(nome) {
+const AVATARES = [
 
-    const seed =
+    "card1",
+    "card2",
+    "card3",
+    "card4",
+    "card5",
+    "card6",
+    "card7",
+    "card8"
+
+];
+
+
+let avatarEscolhidoDono =
+    AVATARES[0];
+
+
+let avatarEscolhidoParticipante =
+    AVATARES[0];
+
+
+function avatarUrl(seed) {
+
+    const valor =
         encodeURIComponent(
-            nome || "Jogador"
+            seed || "Jogador"
         );
 
 
     return (
         "https://api.dicebear.com/7.x/adventurer/svg?seed=" +
-        seed +
+        valor +
         "&backgroundType=gradientLinear"
     );
 
 }
+
+
+function montarSeletorAvatares(
+    containerId,
+    aoSelecionar,
+    avatarAtual
+) {
+
+    const container =
+        document.getElementById(
+            containerId
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    container.innerHTML = "";
+
+
+    AVATARES.forEach(seed => {
+
+        const botao =
+            document.createElement(
+                "button"
+            );
+
+
+        botao.type =
+            "button";
+
+
+        botao.className =
+            "avatar-opcao" +
+            (
+                seed ===
+                avatarAtual
+                    ? " selecionado"
+                    : ""
+            );
+
+
+        botao.innerHTML =
+            `<img src="${avatarUrl(seed)}" alt="Card ${seed}">`;
+
+
+        botao.onclick =
+            () => {
+
+                aoSelecionar(
+                    seed,
+                    botao,
+                    container
+                );
+
+            };
+
+
+        container.appendChild(
+            botao
+        );
+
+    });
+
+}
+
+
+function selecionarAvatarDono(
+    seed,
+    botao,
+    container
+) {
+
+    avatarEscolhidoDono =
+        seed;
+
+
+    container
+        .querySelectorAll(
+            ".avatar-opcao"
+        )
+        .forEach(b => {
+
+            b.classList.remove(
+                "selecionado"
+            );
+
+        });
+
+
+    botao.classList.add(
+        "selecionado"
+    );
+
+}
+
+
+function selecionarAvatarParticipante(
+    seed,
+    botao,
+    container
+) {
+
+    avatarEscolhidoParticipante =
+        seed;
+
+
+    container
+        .querySelectorAll(
+            ".avatar-opcao"
+        )
+        .forEach(b => {
+
+            b.classList.remove(
+                "selecionado"
+            );
+
+        });
+
+
+    botao.classList.add(
+        "selecionado"
+    );
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        montarSeletorAvatares(
+            "avatarPickerDono",
+            selecionarAvatarDono,
+            avatarEscolhidoDono
+        );
+
+
+        montarSeletorAvatares(
+            "avatarPickerParticipante",
+            selecionarAvatarParticipante,
+            avatarEscolhidoParticipante
+        );
+
+    }
+);
 
 
 /* =========================================================
@@ -390,6 +563,9 @@ async function criarSala() {
                 nome:
                     nomeDono,
 
+                avatar:
+                    avatarEscolhidoDono,
+
                 dono:
                     true,
 
@@ -564,6 +740,9 @@ async function entrarSala() {
 
             nome:
                 nome,
+
+            avatar:
+                avatarEscolhidoParticipante,
 
             dono:
                 false,
@@ -833,9 +1012,14 @@ function atualizarListaJogadores() {
                     : "";
 
 
+            const seedAvatar =
+                jogador.avatar ||
+                jogador.nome;
+
+
             div.innerHTML = `
                 <div class="avatar-wrap">
-                    <img class="avatar" src="${avatarUrl(jogador.nome)}" alt="">
+                    <img class="avatar" src="${avatarUrl(seedAvatar)}" alt="">
                     ${coroa}
                 </div>
                 <span>${escapeHtml(jogador.nome)}</span>
@@ -2174,10 +2358,15 @@ function mostrarResultadoFinal(
                         : "moedas";
 
 
+                const seedAvatar =
+                    jogador.avatar ||
+                    jogador.nome;
+
+
                 linha.innerHTML = `
 
                     <div class="avatar-wrap avatar-wrap-ranking">
-                        <img class="avatar" src="${avatarUrl(jogador.nome)}" alt="">
+                        <img class="avatar" src="${avatarUrl(seedAvatar)}" alt="">
                     </div>
 
                     <div class="posicao-ranking">
