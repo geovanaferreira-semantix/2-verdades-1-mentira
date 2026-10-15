@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        2 Verdades & 1 Assombração 🎃
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         DECORAÇÃO DE HALLOWEEN (só visual)
+    ====================================================== -->
+
+    <div class="decoracao" aria-hidden="true">
+
+        <svg class="deco-teia" viewBox="0 0 300 300"><g transform="translate(300 0) scale(-1 1)"><path d="M300 0 L-120 0 M300 0 L-89 157 M300 0 L-2 292 M300 0 L129 384 M300 0 L285 420 M230 0 Q241 12 235 26 Q249 33 250 49 Q265 50 272 64 Q286 59 298 70 M165 0 Q186 22 175 51 Q202 64 203 94 Q233 96 245 123 Q274 114 295 135 M100 0 Q130 33 115 75 Q155 94 156 139 Q201 142 219 183 Q261 168 293 200 M35 0 Q75 44 54 99 Q108 125 109 184 Q169 188 192 242 Q249 223 291 265" fill="none" stroke="#8C7AA8" stroke-width="2"/></g></svg>
+
+        <svg class="deco-aranha" viewBox="0 0 80 260"><line x1="40" y1="0" x2="40" y2="190" stroke="#9C88BC" stroke-width="2"/><path d="M30 202 Q12 186 2 198 M28 210 Q8 204 0 220 M30 220 Q12 230 6 246 M50 202 Q68 186 78 198 M52 210 Q72 204 80 220 M50 220 Q68 230 74 246" fill="none" stroke="#9C88BC" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="190" r="11" fill="#2A1D3B" stroke="#9C88BC" stroke-width="2"/><ellipse cx="40" cy="215" rx="17" ry="20" fill="#2A1D3B" stroke="#9C88BC" stroke-width="2"/><circle cx="36" cy="188" r="3" fill="#F28C28"/><circle cx="44" cy="188" r="3" fill="#F28C28"/></svg>
+
+        <svg class="deco-morcegos" viewBox="0 0 300 160"><path d="M0 30 Q15 10 30 24 Q38 10 45 24 Q60 10 75 30 Q60 34 52 46 Q45 38 37.5 42 Q30 38 23 46 Q15 34 0 30 Z" fill="#0B0710"/><path d="M180 90 Q192 74 204 85 Q210 74 216 85 Q228 74 240 90 Q228 93 222 103 Q216 96 210 99 Q204 96 198 103 Q192 93 180 90 Z" fill="#0B0710"/><path d="M110 120 Q118 110 126 117 Q130 110 134 117 Q142 110 150 120 Q142 122 138 128 Q134 124 130 126 Q126 124 122 128 Q118 122 110 120 Z" fill="#0B0710"/><path d="M230 20 Q240 8 250 16 Q254 8 258 16 Q268 8 278 20 Q268 22 264 30 Q258 26 254 28 Q250 26 246 30 Q240 22 230 20 Z" fill="#0B0710"/></svg>
+
+        <svg class="deco-fantasma" viewBox="0 0 100 135"><path d="M50 0 C78 0 100 22 100 55 L100 130 L85 118 L70 130 L55 118 L40 130 L25 118 L10 130 L0 118 L0 55 C0 22 22 0 50 0 Z" fill="#F6EDE0"/><ellipse cx="35" cy="52" rx="8" ry="12" fill="#1B1424"/><ellipse cx="65" cy="52" rx="8" ry="12" fill="#1B1424"/><ellipse cx="50" cy="82" rx="9" ry="12" fill="#1B1424"/></svg>
+
+        <svg class="deco-cemiterio" viewBox="0 0 1920 200" preserveAspectRatio="none"><path d="M0 200 L0 130 Q240 80 520 120 Q800 160 1080 110 Q1380 65 1660 115 Q1800 140 1920 105 L1920 200 Z" fill="#0B0710"/><path d="M300 128 L300 78 Q330 48 360 78 L360 132 Z" fill="#0B0710"/><path d="M380 130 L380 98 Q400 78 420 98 L420 134 Z" fill="#0B0710"/><path d="M1000 118 L1000 70 Q1030 42 1060 70 L1060 114 Z" fill="#0B0710"/><path d="M1440 100 L1440 50 Q1475 15 1510 50 L1510 105 Z" fill="#0B0710"/><rect x="1712" y="40" width="12" height="90" fill="#0B0710"/><rect x="1690" y="62" width="56" height="12" fill="#0B0710"/><path d="M700 150 L708 60 L690 28 M708 60 L732 32 M706 86 L676 66" fill="none" stroke="#0B0710" stroke-width="9" stroke-linecap="round"/></svg>
+
+        <svg class="deco-doces" viewBox="0 0 200 80"><g><path d="M4 66 Q30 74 56 66 L46 42 L14 42 Z" fill="#F2C14E"/><path d="M14 42 L46 42 L37 20 L23 20 Z" fill="#F28C28"/><path d="M23 20 L37 20 Q30 -4 23 20 Z" fill="#F6EDE0"/></g><g transform="translate(70 6) rotate(15 30 40)"><path d="M4 66 Q30 74 56 66 L46 42 L14 42 Z" fill="#F2C14E"/><path d="M14 42 L46 42 L37 20 L23 20 Z" fill="#F28C28"/><path d="M23 20 L37 20 Q30 -4 23 20 Z" fill="#F6EDE0"/></g><g transform="translate(138 4) rotate(-12 30 40)"><path d="M4 66 Q30 74 56 66 L46 42 L14 42 Z" fill="#F2C14E"/><path d="M14 42 L46 42 L37 20 L23 20 Z" fill="#F28C28"/><path d="M23 20 L37 20 Q30 -4 23 20 Z" fill="#F6EDE0"/></g></svg>
+
+    </div>
+
+
+    <!-- =====================================================
+         TELA INICIAL
+    ====================================================== -->
+
+    <section
+        id="telaInicial"
+        class="tela"
+    >
+
+        <div class="conteudo">
+
+            <div class="icone">
+                👻
+            </div>
+
+            <p class="mini-titulo">
+                DESAFIO DE HALLOWEEN DO DP
+            </p>
+
+            <h1>
+                2 VERDADES
+                <br>
+                <span>
+                    & 1 ASSOMBRAÇÃO
+                </span>
+            </h1>
+
+            <p class="subtitulo">
+                Você conhece mesmo seus colegas... ou só acha que conhece? 👀
+            </p>
+
+
+            <div class="botoes-iniciais">
+
+                <button
+                    class="botao-principal"
+                    onclick="mostrarCriarSala()"
+                >
+                    🎃 CRIAR UMA SALA
+                </button>
+
+
+                <button
+                    class="botao-secundario"
+                    onclick="mostrarEntrarSala()"
+                >
+                    🕯️ ENTRAR EM UMA SALA
+                </button>
+
+            </div>
+
+
+            <p class="rodape">
+                Prepare-se para descobrir alguns segredos assustadores... 🦇
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CRIAR SALA
+    ====================================================== -->
+
+    <section
+        id="telaCriarSala"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                🧙
+            </div>
+
+            <p class="mini-titulo">
+                CRIAR UMA SALA
+            </p>
+
+            <h2>
+                Você será o mestre da sala
+            </h2>
+
+            <p class="texto">
+                Primeiro, coloque seu nome.
+            </p>
+
+
+            <input
+                type="text"
+                id="nomeDono"
+                placeholder="Seu nome..."
+                maxlength="25"
+            >
+
+
+            <p class="instrucao">
+                Escolha seu card
+            </p>
+
+            <div
+                id="avatarPickerDono"
+                class="avatar-picker"
+            ></div>
+
+
+            <button
+                class="botao-principal"
+                onclick="continuarCriacao()"
+            >
+                CONTINUAR →
+            </button>
+
+
+            <button
+                class="botao-voltar"
+                onclick="voltarInicio()"
+            >
+                ← Voltar
+            </button>
+
+
+            <p
+                id="erroCriarSala"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ENTRAR NA SALA
+    ====================================================== -->
+
+    <section
+        id="telaEntrarSala"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                🕯️
+            </div>
+
+            <p class="mini-titulo">
+                ENTRAR NA SALA
+            </p>
+
+            <h2>
+                Entre se tiver coragem!
+            </h2>
+
+            <p class="texto">
+                Digite o código recebido e seu nome.
+            </p>
+
+
+            <input
+                type="text"
+                id="codigoSala"
+                placeholder="Código da sala"
+                maxlength="6"
+            >
+
+
+            <input
+                type="text"
+                id="nomeParticipante"
+                placeholder="Seu nome..."
+                maxlength="25"
+            >
+
+
+            <p class="instrucao">
+                Escolha seu card
+            </p>
+
+            <div
+                id="avatarPickerParticipante"
+                class="avatar-picker"
+            ></div>
+
+
+            <button
+                class="botao-principal"
+                onclick="entrarSala()"
+            >
+                ENTRAR NA SALA →
+            </button>
+
+
+            <button
+                class="botao-voltar"
+                onclick="voltarInicio()"
+            >
+                ← Voltar
+            </button>
+
+
+            <p
+                id="erroEntrarSala"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CRIAR RODADA
+    ====================================================== -->
+
+    <section
+        id="telaCriarRodada"
+        class="tela escondida"
+    >
+
+        <div class="card card-rodada">
+
+            <div class="icone-card">
+                🔮
+            </div>
+
+            <p class="mini-titulo">
+                NOVA RODADA
+            </p>
+
+            <h2>
+                Crie 2 verdades e 1 assombração
+            </h2>
+
+            <p class="texto">
+                Escreva três fatos e escolha qual deles é a mentira (a assombração).
+            </p>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    01
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao1"
+                    placeholder="Primeira afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    02
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao2"
+                    placeholder="Segunda afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <div class="campo-afirmacao">
+
+                <span>
+                    03
+                </span>
+
+                <input
+                    type="text"
+                    id="afirmacao3"
+                    placeholder="Terceira afirmação..."
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <p class="instrucao">
+                Qual delas é a assombração?
+            </p>
+
+
+            <div class="escolha-mentira">
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(1)"
+                >
+                    01
+                </button>
+
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(2)"
+                >
+                    02
+                </button>
+
+
+                <button
+                    class="botao-mentira"
+                    onclick="selecionarMentira(3)"
+                >
+                    03
+                </button>
+
+            </div>
+
+
+            <button
+                class="botao-principal"
+                id="botaoAcaoRodada"
+                onclick="criarSala()"
+            >
+                CRIAR SALA 🎃
+            </button>
+
+
+            <p
+                id="erroRodada"
+                class="erro"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SALA DE ESPERA
+    ====================================================== -->
+
+    <section
+        id="telaEspera"
+        class="tela escondida"
+    >
+
+        <div class="card">
+
+            <div class="icone-card">
+                🦇
+            </div>
+
+            <p class="mini-titulo">
+                SALA CRIADA
+            </p>
+
+            <h2>
+                Espalhe o feitiço!
+            </h2>
+
+
+            <div class="codigo-sala">
+
+                <span id="codigoGerado">
+                    ABC123
+                </span>
+
+            </div>
+
+
+            <p class="texto">
+                Envie esse código para seus colegas entrarem na sala.
+            </p>
+
+
+            <div class="jogadores">
+
+                <h3>
+                    👻 Almas na sala
+                </h3>
+
+
+                <div id="listaJogadores">
+
+                    <div class="jogador">
+
+                        👑
+
+                        <span id="nomeDonoSala">
+                            Você
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="botao-principal"
+                onclick="iniciarJogo()"
+            >
+                INICIAR JOGO 🎃
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         JOGO
+    ====================================================== -->
+
+    <section
+        id="telaJogo"
+        class="tela escondida"
+    >
+
+        <div class="jogo-container">
+
+
+            <div class="topo-jogo">
+
+                <div>
+
+                    <p class="mini-titulo">
+                        DESAFIO DE HALLOWEEN
+                    </p>
+
+                    <h2>
+
+                        RODADA
+
+                        <span id="numeroRodada">
+                            01
+                        </span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="cronometro">
+
+                    <span>
+                        ⏱️
+                    </span>
+
+                    <strong id="tempo">
+                        15
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="pergunta">
+
+                <div class="icone-pergunta">
+                    👻
+                </div>
+
+                <h3>
+                    Qual é a assombração?
+                </h3>
+
+                <p>
+
+                    Duas afirmações são verdadeiras.
+
+                    <br>
+
+                    <strong>
+                        Uma é assombração.
+                    </strong>
+
+                </p>
+
+            </div>
+
+
+
+            <div
+                id="statusRespostas"
+                class="status-respostas"
+            >
+                🕯️ Aguardando as almas responderem...
+            </div>
+
+
+
+            <div class="opcoes">
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(1)"
+                >
+
+                    <span class="numero-opcao">
+                        01
+                    </span>
+
+                    <span
+                        id="textoOpcao1"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(2)"
+                >
+
+                    <span class="numero-opcao">
+                        02
+                    </span>
+
+                    <span
+                        id="textoOpcao2"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+
+                <button
+                    class="opcao"
+                    onclick="selecionarResposta(3)"
+                >
+
+                    <span class="numero-opcao">
+                        03
+                    </span>
+
+                    <span
+                        id="textoOpcao3"
+                        class="texto-opcao"
+                    ></span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <div
+                id="confirmacao"
+                class="confirmacao escondida"
+            >
+
+                <p>
+
+                    Você escolheu a opção
+
+                    <strong
+                        id="respostaEscolhida"
+                    ></strong>
+
+                </p>
+
+
+                <button
+                    class="botao-principal"
+                    onclick="confirmarResposta()"
+                >
+                    CONFIRMAR RESPOSTA ✓
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTADO DA RODADA / RANKING
+    ====================================================== -->
+
+    <section
+        id="telaResultado"
+        class="tela escondida"
+    >
+
+        <div class="card card-resultado">
+
+            <div class="icone-card">
+                🎃
+            </div>
+
+
+            <p class="mini-titulo">
+                RESULTADO
+            </p>
+
+
+            <h2 id="tituloResultado">
+                Resultado da rodada
+            </h2>
+
+
+            <!-- RESULTADO DA RODADA -->
+
+            <div
+                id="resultadoRodada"
+                class="resultado-rodada"
+            >
+
+                <p>
+                    A assombração era:
+                </p>
+
+
+                <div
+                    id="mentiraResultado"
+                    class="mentira-resultado"
+                >
+                </div>
+
+
+                <div
+                    id="resultadoTexto"
+                    class="resultado-texto"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- RANKING FINAL -->
+
+            <div
+                id="rankingFinal"
+                class="ranking-final escondida"
+            >
+            </div>
+
+
+            <button
+                id="botaoResultado"
+                class="botao-principal"
+                onclick="proximaRodada()"
+            >
+                PRÓXIMA RODADA →
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FIREBASE
+    ====================================================== -->
+
+    <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-database-compat.js"></script>
+
+
+    <script>
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyC6XYW6l0BSiJTSrYjxfjN9b7ivdTrEkpM",
+
+            authDomain:
+                "desafio-2-verdades.firebaseapp.com",
+
+            databaseURL:
+                "https://desafio-2-verdades-default-rtdb.firebaseio.com",
+
+            projectId:
+                "desafio-2-verdades",
+
+            storageBucket:
+                "desafio-2-verdades.firebasestorage.app",
+
+            messagingSenderId:
+                "991201823044",
+
+            appId:
+                "1:991201823044:web:887e924ca4de4c7fe62f11"
+
+        };
+
+
+        firebase.initializeApp(
+            firebaseConfig
+        );
+
+
+        const database =
+            firebase.database();
+
+
+        console.log(
+            "Firebase conectado!"
+        );
+
+    </script>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
